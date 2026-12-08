@@ -1,0 +1,55 @@
+import json
+from pathlib import Path
+
+import altair as alt
+import pytest
+
+import altair_pplt as ap
+
+GOLDEN = Path(__file__).parent / "data" / "notebook_theme_2026-12.json"
+
+
+def test_matches_notebook_theme():
+    """The defaults reproduce the theme the notebooks inlined before the port.
+
+    The golden file was dumped from tree_score_spike_mut_counts.py's own theme
+    cell. A deliberate style change should update it, not this test.
+    """
+    assert ap.minimal_config() == json.loads(GOLDEN.read_text())
+
+
+def test_sizes_scale_from_base():
+    cfg = ap.minimal_config(base=10, scale=2)
+    assert cfg["axis"]["titleFontSize"] == 10
+    assert cfg["axis"]["labelFontSize"] == 5
+    assert cfg["title"]["fontSize"] == 20
+
+
+def test_category_override_and_disable():
+    assert ap.minimal_config(category=["#000000"])["range"]["category"] == ["#000000"]
+    assert "category" not in ap.minimal_config(category=False)["range"]
+
+
+def test_sf_shuffle_only_touches_distinct_head():
+    shuffled = ap.sf_categorical()
+    assert sorted(shuffled[:11]) == sorted(ap.SF[:11])
+    assert shuffled[11:] == list(ap.SF[11:])
+    assert ap.sf_categorical(shuffle_seed=None) == list(ap.SF)
+
+
+def test_register_and_render():
+    """The theme registers, is enabled, and a chart using it compiles in Vega."""
+    vlc = pytest.importorskip("vl_convert")
+    ap.register()
+    assert alt.theme.active == ap.THEME_NAME
+    chart = alt.Chart(alt.Data(values=[{"x": 1, "y": 2, "c": "a"}])).mark_point().encode(
+        x="x:Q", y="y:Q", color="c:N"
+    )
+    spec = chart.to_dict()
+    assert spec["config"]["axis"]["domainColor"] == ap.INK
+    assert vlc.vegalite_to_svg(spec).startswith("<svg")
+
+
+def test_font_css_bundled():
+    assert ap.fonts.css_path().is_file()
+    assert "Latin Modern Roman" in ap.fonts.css_text()
