@@ -29,15 +29,19 @@ Each `register` call re-registers the theme, so it's safe to call from a marimo 
   - copy the CSS next to the notebook once with `ap.fonts.write_css("notebooks/")`, or
   - display `ap.fonts.marimo_style()` from a cell.
 
-## Install (editable, from a uv project)
+## Install (from a uv project)
+
+The repo is private, so git needs GitHub credentials on the machine (e.g. `gh auth login && gh auth setup-git`).
 
 ```toml
 [project]
 dependencies = ["altair-pplt"]
 
 [tool.uv.sources]
-altair-pplt = { path = "../altair-pplt", editable = true }
+altair-pplt = { git = "https://github.com/Cave42/altair-pplt", branch = "master" }
 ```
+
+`uv.lock` pins the commit. After pushing a style change, update a project with `uv lock --upgrade-package altair-pplt && uv sync`. To change the style and see it live in a project, swap the source to `{ path = "<path to your clone>", editable = true }` for the moment, and don't commit that swap.
 
 ## Tests
 
