@@ -18,12 +18,12 @@ _CSS = "latin_modern.css"
 
 def css_path():
     """Filesystem path of the bundled font CSS."""
-    return Path(str(resources.files("altair_pplt") / "assets" / _CSS))
+    return Path(str(resources.files("simplplts") / "assets" / _CSS))
 
 
 def css_text():
     """The bundled font CSS as a string."""
-    return (resources.files("altair_pplt") / "assets" / _CSS).read_text()
+    return (resources.files("simplplts") / "assets" / _CSS).read_text()
 
 
 def write_css(dest):

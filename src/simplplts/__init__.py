@@ -1,11 +1,11 @@
 """prettypyplot's `minimal` figure style, ported to an Altair theme.
 
-    import altair_pplt as ap
-    ap.register()      # registers and enables the "pplt_minimal" theme
+    import simplplts as spl
+    spl.register()      # registers and enables the "pplt_minimal" theme
 """
 
-from altair_pplt import colors, fonts
-from altair_pplt.colors import (
+from simplplts import colors, fonts
+from simplplts.colors import (
     BEFORE_AFTER,
     INK,
     LIGHT_GRAY,
@@ -14,7 +14,7 @@ from altair_pplt.colors import (
     SF_NAMED,
     sf_categorical,
 )
-from altair_pplt.theme import (
+from simplplts.theme import (
     BASE,
     FONT,
     POINT_SCALE,

@@ -9,7 +9,7 @@ would set is pinned here.
 
 import altair as alt
 
-from altair_pplt.colors import INK, MACAW, sf_categorical
+from simplplts.colors import INK, MACAW, sf_categorical
 
 # pplt's mode scaling, one step past `print` (12 pt) for on-screen reading: a
 # 15 pt base, with matplotlib's "small" (ticks, legends) and "large" (titles) a
@@ -21,7 +21,7 @@ SCALE = 1.2
 POINT_SCALE = 1.5**2
 
 # What pplt's default `latex=True` renders in. The browser has no LaTeX, so the
-# font has to be embedded: see `altair_pplt.fonts`.
+# font has to be embedded: see `simplplts.fonts`.
 FONT = "Latin Modern Roman, Computer Modern, serif"
 
 THEME_NAME = "pplt_minimal"
