@@ -109,6 +109,11 @@ def minimal_config(
             "columns": 3,
             "labelLimit": 260,
             "padding": 5,
+            # Legend symbols at the marks' own scale: Vega's default 100 px²
+            # symbol reads small beside points drawn POINT_SCALE larger, and
+            # its 1 px stroke thinner than the lines it names.
+            "symbolSize": 100 * point_scale,
+            "symbolStrokeWidth": 1.5,
             # Centered under the title instead of hugging the left edge. Vega's
             # legend layout, passed through by Vega-Lite; it has to live in a
             # theme because Altair's per-chart `configure_legend` schema

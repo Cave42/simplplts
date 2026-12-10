@@ -12,6 +12,14 @@ spl.register(category=False)   # keep Vega's categorical scheme
 
 Each `register` call re-registers the theme, so it's safe to call from a marimo cell.
 
+```python
+spl.save(chart, "fig1", "results/")    # fig1.png (2x), fig1.pdf, fig1.svg in Latin Modern
+spl.macaw(6)                           # 6 hex colours along the macaw ramp, for an ordered scale
+spl.macaw(6, stop=0.8)                 # the same, with the near-white yellow end cropped off
+```
+
+Use `spl.save` instead of `chart.save` for static copies. Altair renders them through vl-convert, which reads font files but never CSS. Without the fonts registered, a saved chart quietly falls back to DejaVu Serif. `spl.save` registers them first. To call `chart.save` yourself, run `spl.fonts.register_vl_convert()` once beforehand.
+
 ## What's included
 
 - `minimal_config(...)`: the Vega-Lite `config` dict:
@@ -19,15 +27,19 @@ Each `register` call re-registers the theme, so it's safe to call from a marimo 
   - Spines on the left and bottom only, with no grid.
   - pplt's dark-gray ink on every guide.
   - Sizes scaled from one base size.
-  - A centred top legend with no title.
+  - A centred top legend with no title, its symbols scaled with the points.
   - A forced light background, so marimo's dark mode can't recolour the chart.
 - `colors`:
   - pplt's `INK`, `LIGHT_GRAY` and its `macaw` ramp (`MACAW`), with the hex values vendored.
   - The San Francisco palette `SF`, stored in greedy CIELAB order, with `sf_categorical()`.
   - `BEFORE_AFTER`, a two-colour pair.
+  - `macaw(n, start, stop)`: `n` evenly spaced colours along the ramp, for a discrete ordered scale where Vega's `ramp` range doesn't apply.
 - `fonts`: the embedded Latin Modern font CSS. marimo resolves `App(css_file=...)` relative to the notebook, so either:
   - copy the CSS next to the notebook once with `spl.fonts.write_css("notebooks/")`, or
   - display `spl.fonts.marimo_style()` from a cell.
+
+  `register_vl_convert()` writes the OTFs to `$XDG_CACHE_HOME/simplplts/fonts` and registers them for saved copies.
+- `save(chart, stem, out_dir, formats)`: PNG, PDF and SVG copies, with the fonts registered.
 
 ## Install (from a uv project)
 
@@ -46,6 +58,6 @@ simplplts = { git = "https://github.com/Cave42/simplplts", branch = "master" }
 ## Tests
 
 ```
-uv run pytest                 # theme, palette, render
-uv run --group pplt pytest    # also checks the vendored colours against prettypyplot
+uv run pytest                 # theme, palette, render, saved-figure fonts
+uv run --group pplt pytest    # also checks the vendored colours against prettypyplot, and macaw() against np.interp
 ```

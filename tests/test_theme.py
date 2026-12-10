@@ -53,3 +53,35 @@ def test_register_and_render():
 def test_font_css_bundled():
     assert spl.fonts.css_path().is_file()
     assert "Latin Modern Roman" in spl.fonts.css_text()
+
+
+def test_macaw_endpoints_and_stops():
+    assert spl.macaw(9) == list(spl.MACAW)
+    assert spl.macaw(2) == [spl.MACAW[0], spl.MACAW[-1]]
+    assert spl.macaw(1) == [spl.MACAW[0]]
+    assert spl.macaw(2, start=0.5, stop=0.5) == [spl.MACAW[4]] * 2
+
+
+def test_macaw_matches_numpy_interp():
+    """The pure-Python sampler equals the np.interp version notebooks inlined."""
+    np = pytest.importorskip("numpy")
+    ramp = np.array([[int(c[i : i + 2], 16) for i in (1, 3, 5)] for c in spl.MACAW])
+    stops = np.linspace(0, 1, len(ramp))
+    for n, stop in ((12, 1.0), (7, 0.8)):
+        expected = [
+            "#" + "".join(f"{round(np.interp(t, stops, ramp[:, k])):02x}" for k in range(3))
+            for t in np.linspace(0, stop, n)
+        ]
+        assert spl.macaw(n, stop=stop) == expected
+
+
+def test_macaw_rejects_bad_arguments():
+    with pytest.raises(ValueError):
+        spl.macaw(0)
+    with pytest.raises(ValueError):
+        spl.macaw(3, start=0.8, stop=0.2)
+
+
+def test_legend_symbols_follow_point_scale():
+    legend = spl.minimal_config(point_scale=4)["legend"]
+    assert legend["symbolSize"] == 400

@@ -12,8 +12,10 @@ from simplplts.colors import (
     MACAW,
     SF,
     SF_NAMED,
+    macaw,
     sf_categorical,
 )
+from simplplts.export import save
 from simplplts.theme import (
     BASE,
     FONT,
@@ -38,7 +40,9 @@ __all__ = [
     "THEME_NAME",
     "colors",
     "fonts",
+    "macaw",
     "minimal_config",
     "register",
+    "save",
     "sf_categorical",
 ]

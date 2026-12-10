@@ -27,6 +27,37 @@ MACAW = (
     "#fef412",
 )
 
+
+
+def macaw(n, start=0.0, stop=1.0):
+    """`n` evenly spaced colours along the macaw ramp, as hex strings.
+
+    For a discrete ordered scale (one colour per rung of a ladder, say), where
+    Vega's `ramp` range does not apply. Interpolated linearly in RGB between
+    the 9 vendored stops. `start`/`stop` crop the ramp: its far end, #fef412,
+    nearly vanishes on white, so a scale whose last colour must stay visible
+    passes a `stop` below 1.
+    """
+    if n < 1:
+        raise ValueError(f"n must be at least 1, got {n}")
+    if not 0.0 <= start <= stop <= 1.0:
+        raise ValueError(f"need 0 <= start <= stop <= 1, got {start}, {stop}")
+    rgb = [tuple(int(c[i : i + 2], 16) for i in (1, 3, 5)) for c in MACAW]
+    segments = len(rgb) - 1
+    out = []
+    for k in range(n):
+        t = start if n == 1 else start + (stop - start) * k / (n - 1)
+        i = min(int(t * segments), segments - 1)
+        frac = t * segments - i
+        out.append(
+            "#"
+            + "".join(
+                f"{round(a + (b - a) * frac):02x}" for a, b in zip(rgb[i], rgb[i + 1])
+            )
+        )
+    return out
+
+
 # San Francisco palette, in GREEDY CIELAB ORDER: each colour is the one farthest
 # from every colour before it, not the order the palette was listed in. The list
 # holds near-duplicates (five reds within ~9 dE of each other, two navies 3 dE
