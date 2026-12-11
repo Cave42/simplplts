@@ -18,6 +18,13 @@ spl.macaw(6)                           # 6 hex colours along the macaw ramp, for
 spl.macaw(6, stop=0.8)                 # the same, with the near-white yellow end cropped off
 ```
 
+```python
+spl.fit_width(chart)                   # fill a marimo cell's width, axes and title included
+spl.fit_width(chart, height=400)       # ... at a chosen height
+```
+
+`spl.fit_width` returns a copy and leaves `chart` alone, so show the copy and save the original: a saved file has no container to fill, and `spl.save` refuses a container-width chart rather than quietly saving it at Vega's default width. It also sets `autosize` to `fit-x` with `contains="padding"`: `width="container"` alone sizes only the plot area to the cell, so the axes hang over its edge and the cell scrolls sideways. Concatenated and faceted charts can't fill a container in Vega-Lite, so it raises on those; fit each panel and stack them with `mo.vstack`. For more room still, open the notebook with `marimo.App(width="full")`.
+
 Use `spl.save` instead of `chart.save` for static copies. Altair renders them through vl-convert, which reads font files but never CSS. Without the fonts registered, a saved chart quietly falls back to DejaVu Serif. `spl.save` registers them first. To call `chart.save` yourself, run `spl.fonts.register_vl_convert()` once beforehand.
 
 ## What's included
@@ -40,6 +47,7 @@ Use `spl.save` instead of `chart.save` for static copies. Altair renders them th
 
   `register_vl_convert()` writes the OTFs to `$XDG_CACHE_HOME/simplplts/fonts` and registers them for saved copies.
 - `save(chart, stem, out_dir, formats)`: PNG, PDF and SVG copies, with the fonts registered.
+- `fit_width(chart, height)`: a copy of `chart` that fills its container's width, axes included.
 - `tree`: `tree_chart`, `tree_layout`, `nextstrain_clade_colors`; see [Trees](#trees).
 
 ## Trees

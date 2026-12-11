@@ -17,6 +17,7 @@ from simplplts.colors import (
     sf_categorical,
 )
 from simplplts.export import save
+from simplplts.layout import fit_width
 from simplplts.theme import (
     BASE,
     FONT,
@@ -61,6 +62,7 @@ __all__ = [
     "SF_NAMED",
     "THEME_NAME",
     "colors",
+    "fit_width",
     "fonts",
     "lighten",
     "macaw",
