@@ -1,6 +1,6 @@
 # simplplts
 
-[prettypyplot](https://github.com/braniii/prettypyplot)'s `minimal` figure style, ported to an Altair theme, so interactive Vega-Lite charts look like the matplotlib figures pplt produces.
+An Altair theme with my figure defaults, inspired by [prettypyplot](https://github.com/braniii/prettypyplot)'s `minimal` style, so interactive Vega-Lite charts look like the matplotlib figures pplt produces.
 
 ```python
 import simplplts as spl
@@ -61,3 +61,11 @@ simplplts = { git = "https://github.com/Cave42/simplplts", branch = "master" }
 uv run pytest                 # theme, palette, render, saved-figure fonts
 uv run --group pplt pytest    # also checks the vendored colours against prettypyplot, and macaw() against np.interp
 ```
+
+## License
+
+BSD 3-Clause; see [LICENSE](LICENSE).
+
+simplplts is inspired by [prettypyplot](https://github.com/braniii/prettypyplot) by Daniel Nagel (BSD 3-Clause). The `INK`, `LIGHT_GRAY` and `MACAW` colour values in `colors.py` are taken from prettypyplot, so its copyright notice is kept in `LICENSE`. simplplts is not affiliated with or endorsed by prettypyplot.
+
+The embedded Latin Modern Roman fonts (`assets/latin_modern.css`) are from [CTAN fonts/lm](https://ctan.org/pkg/lm), distributed under the GUST Font License; see [LICENSES/GUST-FONT-LICENSE.txt](LICENSES/GUST-FONT-LICENSE.txt).

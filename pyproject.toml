@@ -1,9 +1,11 @@
 [project]
 name = "simplplts"
 version = "0.1.0"
-description = "prettypyplot's `minimal` figure style, ported to an Altair theme"
+description = "An Altair theme with my figure defaults, inspired by prettypyplot's `minimal` style"
 readme = "README.md"
 requires-python = ">=3.11"
+license = "BSD-3-Clause"
+license-files = ["LICENSE", "LICENSES/*"]
 dependencies = ["altair>=6.0.0"]
 
 [dependency-groups]
