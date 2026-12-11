@@ -8,8 +8,12 @@ license = "BSD-3-Clause"
 license-files = ["LICENSE", "LICENSES/*"]
 dependencies = ["altair>=6.0.0"]
 
+[project.optional-dependencies]
+# `simplplts.tree` (`tree_chart`, `tree_layout`, the Nextstrain clade colors).
+tree = ["pandas>=2"]
+
 [dependency-groups]
-dev = ["pytest>=8", "vl-convert-python>=1"]
+dev = ["pytest>=8", "vl-convert-python>=1", "pandas>=2"]
 # Only for test_vendored.py, which checks the vendored colours still match
 # prettypyplot. Kept out of `dev` so the default test run stays light.
 pplt = ["prettypyplot", "matplotlib"]

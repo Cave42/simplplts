@@ -40,6 +40,31 @@ Use `spl.save` instead of `chart.save` for static copies. Altair renders them th
 
   `register_vl_convert()` writes the OTFs to `$XDG_CACHE_HOME/simplplts/fonts` and registers them for saved copies.
 - `save(chart, stem, out_dir, formats)`: PNG, PDF and SVG copies, with the fonts registered.
+- `tree`: `tree_chart`, `tree_layout`, `nextstrain_clade_colors`; see [Trees](#trees).
+
+## Trees
+
+`spl.tree_chart` draws a rectangular phylogeny styled after a Nextstrain (Auspice) tree, with no tree package. It needs pandas, from the `tree` extra (`simplplts[tree]`); `import simplplts` itself does not.
+
+```python
+chart = spl.tree_chart(
+    nodes,                        # one row per node: node_id, parent_id (empty/NaN at the root), ...
+    x="date",                     # datetimes (a dated tree) or numbers (divergence)
+    clade="clade",                # every node's clade, internal ones included
+    highlight=trunk_ids,          # branches (by child id) drawn over the rest in black
+    labels={"node_7": "Alpha"},   # text above the middle of the branch into each node
+    x_title="Date",
+)
+spl.save(chart, "tree", "results/")
+chart.properties(width="container")   # fill a marimo cell
+```
+
+- The tree is ladderized: the larger child first, tips on consecutive rows, each internal node at the midpoint of its outer children (`spl.tree_layout`).
+- Every branch takes its node's clade colour. Only tips are drawn, each a lightened fill (`tip_lighten`) inside a ring of the full colour.
+- The initial view has a 4% margin (`pad`). On a date axis, ticks fall on each January 1 inside the data, so the margin carries no extra year. The chart zooms and pans unless `interactive=False`.
+- Clade colours default to `spl.nextstrain_clade_colors(clades)`, Nextstrain's own assignment: the clades present, in its chronological order, take row N of its palette when N are present (purple → red). Labels are Nextstrain's display form, "20I (Alpha)". Pass `colors=` for other clades.
+
+The palette files are vendored from [nextstrain/ncov](https://github.com/nextstrain/ncov) (MIT); see `src/simplplts/assets/nextstrain/SOURCE.md`.
 
 ## Install (from a uv project)
 
@@ -67,5 +92,7 @@ uv run --group pplt pytest    # also checks the vendored colours against prettyp
 BSD 3-Clause; see [LICENSE](LICENSE).
 
 simplplts is inspired by [prettypyplot](https://github.com/braniii/prettypyplot) by Daniel Nagel (BSD 3-Clause). The `INK`, `LIGHT_GRAY` and `MACAW` colour values in `colors.py` are taken from prettypyplot, so its copyright notice is kept in `LICENSE`. simplplts is not affiliated with or endorsed by prettypyplot.
+
+The Nextstrain clade palette (`assets/nextstrain/`) is from [nextstrain/ncov](https://github.com/nextstrain/ncov), under the MIT License; see [LICENSES/NEXTSTRAIN-NCOV-LICENSE.txt](LICENSES/NEXTSTRAIN-NCOV-LICENSE.txt).
 
 The embedded Latin Modern Roman fonts (`assets/latin_modern.css`) are from [CTAN fonts/lm](https://ctan.org/pkg/lm), distributed under the GUST Font License; see [LICENSES/GUST-FONT-LICENSE.txt](LICENSES/GUST-FONT-LICENSE.txt).
