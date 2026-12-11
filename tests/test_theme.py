@@ -85,3 +85,12 @@ def test_macaw_rejects_bad_arguments():
 def test_legend_symbols_follow_point_scale():
     legend = spl.minimal_config(point_scale=4)["legend"]
     assert legend["symbolSize"] == 400
+
+
+def test_title_is_centered():
+    """Chart titles sit over the plot, not at its left edge.
+
+    Vega-Lite defaults a title's anchor to "start"; the theme centers it so a
+    figure's title reads as the figure's, not as a left-hung label.
+    """
+    assert spl.minimal_config()["title"]["anchor"] == "middle"

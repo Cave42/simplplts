@@ -61,6 +61,10 @@ def minimal_config(
             "fontSize": large,
             "subtitleFontSize": base,
             "fontWeight": "normal",
+            # Centered over the plot. Vega-Lite anchors a title at "start",
+            # which hangs it off the left edge and reads as a label on the
+            # y-axis rather than as the figure's title.
+            "anchor": "middle",
             # Space between the title block and the chart, with or without a
             # subtitle. Vega's default 4px crowds the plot or a facet's panel
             # headers.
